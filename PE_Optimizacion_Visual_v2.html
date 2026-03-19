@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planeación Estratégica — Optimización · Talma 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-900:#0D2545;--blue-800:#1B3A6B;--blue-600:#2E6DB4;--blue-400:#5B9BD5;--blue-100:#D6E8F7;--blue-50:#EBF4FC;
+  --green-700:#1A6B45;--green-400:#3DB87A;--green-100:#D1F5E3;
+  --amber-600:#C47D00;--amber-400:#F0A500;--amber-100:#FEF3CD;
+  --red-500:#E53E3E;--red-100:#FDE8E8;
+  --orange-500:#DD6B20;--orange-100:#FEEBC8;
+  --teal-500:#319795;--teal-100:#E6FFFA;
+  --slate-800:#1E293B;--slate-600:#475569;--slate-400:#94A3B8;--slate-300:#CBD5E1;--slate-100:#F1F5F9;
+  --white:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--blue-900);color:var(--slate-800);min-height:100vh;}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,var(--blue-900) 0%,#112040 60%,#1a3a6a 100%);padding:44px 48px 36px;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(94,155,213,.13) 0%,transparent 70%);}
+.header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:14px;}
+.brand-logo{background:var(--white);border-radius:10px;padding:8px 14px;font-family:'DM Serif Display',serif;font-size:22px;color:var(--blue-800);}
+.brand-label{font-size:11px;font-weight:500;color:var(--blue-400);letter-spacing:2px;text-transform:uppercase;}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+.badge{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.5px;}
+.b-year{background:rgba(94,155,213,.2);color:var(--blue-400);border:1px solid rgba(94,155,213,.3);}
+.b-area{background:rgba(240,165,0,.15);color:var(--amber-400);border:1px solid rgba(240,165,0,.25);}
+.header-title{margin-top:28px;}
+.header-title h1{font-family:'DM Serif Display',serif;font-size:clamp(24px,3.5vw,40px);font-weight:400;color:var(--white);line-height:1.15;letter-spacing:-.5px;}
+.header-title h1 em{font-style:italic;color:var(--blue-400);}
+.header-sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.45);font-weight:300;line-height:1.6;}
+
+/* PURPOSE */
+.purpose-band{background:linear-gradient(90deg,var(--blue-800),#1d4a8a);padding:18px 48px;border-top:1px solid rgba(255,255,255,.06);}
+.purpose-inner{display:flex;align-items:center;gap:16px;}
+.purpose-label{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--blue-400);text-transform:uppercase;white-space:nowrap;padding-right:16px;border-right:1px solid rgba(94,155,213,.3);}
+.purpose-text{font-size:13px;color:rgba(255,255,255,.7);font-style:italic;line-height:1.5;}
+
+/* STATS */
+.stats-row{display:flex;gap:1px;background:rgba(0,0,0,.3);}
+.stat-box{flex:1;padding:18px 20px;background:rgba(255,255,255,.04);text-align:center;}
+.stat-number{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:600;color:var(--white);line-height:1;}
+.stat-label{font-size:10px;color:rgba(255,255,255,.4);margin-top:4px;font-weight:500;}
+.stat-box.se .stat-number{color:var(--blue-400);}
+.stat-box.sp .stat-number{color:var(--green-400);}
+.stat-box.si .stat-number{color:var(--amber-400);}
+
+/* CONTENT */
+.content{background:var(--slate-100);padding:36px 48px 60px;}
+
+/* FILTER */
+.filter-bar{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;}
+.filter-btn{padding:7px 18px;border-radius:24px;font-size:12px;font-weight:600;border:1.5px solid var(--slate-300);background:var(--white);color:var(--slate-600);cursor:pointer;transition:all .15s ease;}
+.filter-btn:hover{border-color:var(--blue-400);color:var(--blue-600);}
+.filter-btn.active{background:var(--blue-800);border-color:var(--blue-800);color:var(--white);}
+.filter-btn.active.fp{background:var(--green-700);border-color:var(--green-700);}
+.filter-btn.active.fi{background:var(--amber-600);border-color:var(--amber-600);}
+
+/* PALANCA */
+.palanca-section{margin-bottom:44px;animation:fadeUp .5s ease both;}
+.palanca-section:nth-child(2){animation-delay:.1s;}
+.palanca-section:nth-child(3){animation-delay:.2s;}
+.palanca-section:nth-child(4){animation-delay:.3s;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.palanca-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.palanca-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.pal-empresa .palanca-icon{background:var(--blue-100);}
+.pal-personas .palanca-icon{background:var(--green-100);}
+.pal-innov .palanca-icon{background:var(--amber-100);}
+.palanca-title-group h2{font-family:'DM Serif Display',serif;font-size:21px;font-weight:400;color:var(--slate-800);}
+.palanca-title-group p{font-size:12px;color:var(--slate-600);margin-top:2px;}
+
+/* OBJETIVO CARD */
+.objetivo-card{background:var(--white);border-radius:16px;margin-bottom:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid var(--slate-300);transition:box-shadow .2s;}
+.objetivo-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.1);}
+.objetivo-header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px 22px;cursor:pointer;user-select:none;}
+.objetivo-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;letter-spacing:.5px;white-space:nowrap;}
+.pal-empresa .objetivo-num{background:var(--blue-50);color:var(--blue-800);}
+.pal-personas .objetivo-num{background:var(--green-100);color:var(--green-700);}
+.pal-innov .objetivo-num{background:var(--amber-100);color:var(--amber-600);}
+.objetivo-info h3{font-size:13.5px;font-weight:600;color:var(--slate-800);line-height:1.35;}
+.objetivo-info .resultado-clave{font-size:12px;color:var(--slate-600);margin-top:3px;line-height:1.4;}
+.estrategia-count{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.count-pill{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap;}
+.pal-empresa .count-pill{background:var(--blue-600);color:var(--white);}
+.pal-personas .count-pill{background:var(--green-700);color:var(--white);}
+.pal-innov .count-pill{background:var(--amber-600);color:var(--white);}
+.chevron{font-size:18px;color:var(--slate-400);transition:transform .3s ease;}
+.objetivo-card.open .chevron{transform:rotate(180deg);}
+
+/* ESTRATEGIAS BODY */
+.estrategias-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1);border-top:0px solid var(--slate-300);}
+.objetivo-card.open .estrategias-body{max-height:2000px;border-top-width:1px;}
+.estrategias-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:18px 22px 22px;background:var(--slate-100);}
+
+/* ESTRATEGIA ITEM */
+.estrategia-item{background:var(--white);border-radius:12px;padding:14px 14px 12px;border:1px solid var(--slate-300);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.estrategia-item:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.1);}
+.estrategia-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;}
+.pal-empresa .estrategia-item::before{background:var(--blue-600);}
+.pal-personas .estrategia-item::before{background:var(--green-400);}
+.pal-innov .estrategia-item::before{background:var(--amber-400);}
+
+.estrategia-text{font-size:12.5px;font-weight:500;color:var(--slate-800);line-height:1.5;padding-left:4px;}
+
+/* IMPACT BADGE */
+.impact-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-left:4px;gap:8px;}
+.impact-badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.3px;}
+.impact-ALTO{background:var(--red-100);color:var(--red-500);}
+.impact-MEDIO{background:var(--orange-100);color:var(--orange-500);}
+.impact-BASE{background:var(--teal-100);color:var(--teal-500);}
+
+.date-range{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--slate-400);white-space:nowrap;}
+
+/* ── TIMELINE ── */
+.timeline-section{margin-top:48px;animation:fadeUp .5s ease .4s both;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--slate-800);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.section-title::after{content:'';flex:1;height:1px;background:var(--slate-300);}
+
+.tl-controls{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.tl-btn{padding:6px 14px;border-radius:8px;font-size:11px;font-weight:600;border:1.5px solid var(--slate-300);background:var(--white);color:var(--slate-600);cursor:pointer;transition:all .15s;}
+.tl-btn:hover,.tl-btn.active{background:var(--blue-800);border-color:var(--blue-800);color:var(--white);}
+
+.timeline-wrap{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid var(--slate-300);overflow-x:auto;}
+
+/* Timeline table using actual HTML table for alignment */
+.tl-table{width:100%;border-collapse:collapse;min-width:900px;}
+.tl-table th{background:var(--blue-900);color:rgba(255,255,255,.6);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px 8px;text-align:left;white-space:nowrap;}
+.tl-table th.month-th{text-align:center;padding:10px 4px;min-width:52px;}
+.tl-table th.month-th.cur{color:var(--amber-400);}
+.tl-table td{padding:0;border-top:1px solid var(--slate-100);vertical-align:middle;}
+
+/* Group rows */
+.tl-table tr.row-palanca td{background:#0D2545;padding:8px 12px;cursor:pointer;}
+.tl-table tr.row-palanca td .pl-label{font-size:11px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.5px;display:flex;align-items:center;gap:8px;}
+.tl-table tr.row-palanca td .pl-label .toggle-icon{font-size:13px;transition:transform .25s;display:inline-block;}
+.tl-table tr.row-palanca.collapsed td .pl-label .toggle-icon{transform:rotate(-90deg);}
+
+.tl-table tr.row-objetivo td{background:#EBF4FC;padding:7px 12px 7px 24px;cursor:pointer;}
+.tl-table tr.row-objetivo td .obj-label{font-size:11px;font-weight:600;color:var(--blue-800);display:flex;align-items:center;gap:6px;}
+.tl-table tr.row-objetivo td .obj-label .toggle-icon{font-size:12px;transition:transform .25s;display:inline-block;}
+.tl-table tr.row-objetivo.collapsed td .obj-label .toggle-icon{transform:rotate(-90deg);}
+
+.tl-table tr.row-estrategia td.tl-name{padding:8px 12px 8px 36px;font-size:11px;color:var(--slate-700);min-width:240px;line-height:1.35;}
+.tl-table tr.row-estrategia td.tl-name .strat-impact{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:10px;margin-top:4px;display:inline-block;}
+
+/* Bar cells */
+td.bar-cell{padding:6px 3px;text-align:center;}
+.bar-seg{height:16px;border-radius:2px;margin:0 1px;}
+.bar-active-e{background:var(--blue-600);}
+.bar-active-p{background:var(--green-400);}
+.bar-active-i{background:var(--amber-400);}
+.bar-empty{background:transparent;}
+.bar-start{border-radius:8px 2px 2px 8px;}
+.bar-end{border-radius:2px 8px 8px 2px;}
+.bar-solo{border-radius:8px;}
+
+/* FOOTER */
+.footer{background:var(--blue-900);padding:22px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-text{font-size:11px;color:rgba(255,255,255,.3);}
+.legend{display:flex;gap:18px;flex-wrap:wrap;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.45);}
+.legend-dot{width:9px;height:9px;border-radius:50%;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-logo">Talma</div>
+      <div class="brand-label">Líder en Servicios Aeroportuarios</div>
+    </div>
+    <div class="badges">
+      <span class="badge b-year">2026</span>
+      <span class="badge b-area">Optimización de Recursos</span>
+    </div>
+  </div>
+  <div class="header-title">
+    <h1>Planeación <em>Estratégica</em><br>Área de Optimización</h1>
+    <p class="header-sub">Derivada de los objetivos estratégicos corporativos · 3 palancas · 10 resultados clave · 22 estrategias</p>
+  </div>
+</div>
+
+<div class="purpose-band">
+  <div class="purpose-inner">
+    <div class="purpose-label">Propósito</div>
+    <div class="purpose-text">"Impulsar la eficiencia operativa de Talma transformando datos en decisiones inteligentes, asegurando que las personas y los equipos de tierra operen en su máximo potencial — para que cada operación sea mejor que la anterior."</div>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-box se"><div class="stat-number">11</div><div class="stat-label">Estrategias Empresa</div></div>
+  <div class="stat-box sp"><div class="stat-number">3</div><div class="stat-label">Estrategias Personas</div></div>
+  <div class="stat-box si"><div class="stat-number">4</div><div class="stat-label">Estrategias Innovación</div></div>
+  <div class="stat-box"><div class="stat-number">10</div><div class="stat-label">Resultados Clave</div></div>
+  <div class="stat-box"><div class="stat-number">22</div><div class="stat-label">Total Estrategias</div></div>
+</div>
+
+<div class="content">
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterPalanca('all',this)">Todas</button>
+    <button class="filter-btn" onclick="filterPalanca('empresa',this)">2. Empresa</button>
+    <button class="filter-btn fp" onclick="filterPalanca('personas',this)">3. Personas</button>
+    <button class="filter-btn fi" onclick="filterPalanca('innov',this)">4. Innovación</button>
+  </div>
+
+  <!-- EMPRESA -->
+  <div class="palanca-section pal-empresa" data-palanca="empresa">
+    <div class="palanca-header">
+      <div class="palanca-icon">🏢</div>
+      <div class="palanca-title-group"><h2>2. Empresa</h2><p>Eficiencia operativa, gestión financiera y desempeño sostenible</p></div>
+    </div>
+
+    <!-- 2.1.1 -->
+    <div class="objetivo-card pal-empresa open" onclick="toggleCard(this)">
+      <div class="objetivo-header">
+        <span class="objetivo-num">2.1.1</span>
+        <div class="objetivo-info">
+          <h3>Productividad Operaciones — Rampa, PAX y PRM</h3>
+          <div class="resultado-clave">Impulsar la eficiencia operativa de personas, equipos y procesos mediante prácticas sostenibles</div>
+        </div>
+        <div class="estrategia-count"><span class="count-pill">5 estrategias</span><span class="chevron">⌄</span></div>
+      </div>
+      <div class="estrategias-body"><div class="estrategias-grid">
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Estandarización del indicador de productividad (Alineación corporativa)</div><div class="impact-row"><span class="impact-badge impact-ALTO">● ALTO</span><span class="date-range">Mar → May 2026</span></div></div>
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Refinamiento de metas por UEN, Base/Zona y Mes</div><div class="impact-row"><span class="impact-badge impact-ALTO">● ALTO</span><span class="date-range">Ene → Mar 2026</span></div></div>
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Articulación metodológica con planeación para optimización de requeridos</div><div class="impact-row"><span class="impact-badge impact-ALTO">● ALTO</span><span class="date-range">Feb → Abr 2026</span></div></div>
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Diagnóstico y refinamiento de requeridos fijos en la operación</div><div class="impact-row"><span class="impact-badge impact-MEDIO">● MEDIO</span><span class="date-range">Feb → Abr 2026</span></div></div>
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Identificación de oportunidades de sinergias y cambios de modelos operativos</div><div class="impact-row"><span class="impact-badge impact-ALTO">● ALTO</span><span class="date-range">Feb → Dic 2026</span></div></div>
+      </div></div>
+    </div>
+
+    <!-- 2.1.2 -->
+    <div class="objetivo-card pal-empresa" onclick="toggleCard(this)">
+      <div class="objetivo-header">
+        <span class="objetivo-num">2.1.2</span>
+        <div class="objetivo-info">
+          <h3>Proyecto Control Efectivo del Tiempo</h3>
+          <div class="resultado-clave">Medir y optimizar el tiempo productivo vs. tiempo administrativo del personal operativo</div>
+        </div>
+        <div class="estrategia-count"><span class="count-pill">3 estrategias</span><span class="chevron">⌄</span></div>
+      </div>
+      <div class="estrategias-body"><div class="estrategias-grid">
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Implementación de indicadores de control de tiempo (productivo / administrativo)</div><div class="impact-row"><span class="impact-badge impact-ALTO">● ALTO</span><span class="date-range">Mar → May 2026</span></div></div>
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Reducción de tiempos muertos por motivos administrativos</div><div class="impact-row"><span class="impact-badge impact-MEDIO">● MEDIO</span><span class="date-range">Abr → Ago 2026</span></div></div>
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Balanceo de cargas operativas entre procesos</div><div class="impact-row"><span class="impact-badge impact-MEDIO">● MEDIO</span><span class="date-range">Abr → Jul 2026</span></div></div>
+      </div></div>
+    </div>
+
+    <!-- 2.1.3 -->
+    <div class="objetivo-card pal-empresa" onclick="toggleCard(this)">
+      <div class="objetivo-header">
+        <span class="objetivo-num">2.1.3</span>
+        <div class="objetivo-info">
+          <h3>ENGRANA — Oportunidad y Cantidad en el Ingreso a la Operación</h3>
+          <div class="resultado-clave">Asegurar el ingreso oportuno del personal y equipos según la matriz de requeridos</div>
+        </div>
+        <div class="estrategia-count"><span class="count-pill">3 estrategias</span><span class="chevron">⌄</span></div>
+      </div>
+      <div class="estrategias-body"><div class="estrategias-grid">
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Construcción metodológica del ENGRANA ET (Equipos de Tierra)</div><div class="impact-row"><span class="impact-badge impact-ALTO">● ALTO</span><span class="date-range">Mar → Abr 2026</span></div></div>
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Automatización de proyección y LT articulando planning vs. metas de productividad</div><div class="impact-row"><span class="impact-badge impact-ALTO">● ALTO</span><span class="date-range">May → Jul 2026</span></div></div>
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Incremento de la oportunidad y veracidad de la información del tablero ENGRANA HC</div><div class="impact-row"><span class="impact-badge impact-MEDIO">● MEDIO</span><span class="date-range">Ene → Abr 2026</span></div></div>
+      </div></div>
+    </div>
+
+    <!-- 2.1.4 -->
+    <div class="objetivo-card pal-empresa" onclick="toggleCard(this)">
+      <div class="objetivo-header">
+        <span class="objetivo-num">2.1.4</span>
+        <div class="objetivo-info">
+          <h3>Control de Horas Extras</h3>
+          <div class="resultado-clave">Mantener las horas extras dentro de los límites aprobados por estación</div>
+        </div>
+        <div class="estrategia-count"><span class="count-pill">1 estrategia</span><span class="chevron">⌄</span></div>
+      </div>
+      <div class="estrategias-body"><div class="estrategias-grid">
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Analítica del control de HE vs. Programación vs. Operación real</div><div class="impact-row"><span class="impact-badge impact-MEDIO">● MEDIO</span><span class="date-range">May → Jul 2026</span></div></div>
+      </div></div>
+    </div>
+
+    <!-- 2.2.1 -->
+    <div class="objetivo-card pal-empresa" onclick="toggleCard(this)">
+      <div class="objetivo-header">
+        <span class="objetivo-num">2.2.1</span>
+        <div class="objetivo-info">
+          <h3>Control del Presupuesto de Costos, Gastos y Capex</h3>
+          <div class="resultado-clave">Consolidar una gestión financiera que equilibre eficiencia, rentabilidad y sostenibilidad</div>
+        </div>
+        <div class="estrategia-count"><span class="count-pill">3 estrategias</span><span class="chevron">⌄</span></div>
+      </div>
+      <div class="estrategias-body"><div class="estrategias-grid">
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Implementación de anexos detallados sobre el costo de planilla (nocturnidad, recargos, formación…)</div><div class="impact-row"><span class="impact-badge impact-MEDIO">● MEDIO</span><span class="date-range">Abr → Jun 2026</span></div></div>
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Articulación de la gestión del pasivo de vacaciones dentro del seguimiento de productividad</div><div class="impact-row"><span class="impact-badge impact-BASE">● BASE</span><span class="date-range">Abr → May 2026</span></div></div>
+        <div class="estrategia-item pal-empresa"><div class="estrategia-text">Mecanismo de control para el aseguramiento de rentabilidad de nuevos servicios</div><div class="impact-row"><span class="impact-badge impact-ALTO">● ALTO</span><span class="date-range">Ene → Dic 2026</span></div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- PERSONAS -->
+  <div class="palanca-section pal-personas" data-palanca="personas">
+    <div class="palanca-header">
+      <div class="palanca-icon">👥</div>
+      <div class="palanca-title-group"><h2>3. Personas</h2><p>Fidelización del talento, marca empleadora y aprendizaje organizacional</p></div>
+    </div>
+
+    <div class="objetivo-card pal-personas" onclick="toggleCard(this)">
+      <div class="objetivo-header">
+        <span class="objetivo-num">3.1.1</span>
+        <div class="objetivo-info">
+          <h3>Mejorar la Fidelización del Talento Humano</h3>
+          <div class="resultado-clave">Fortalecer la experiencia del colaborador para disminuir la rotación y aumentar la permanencia</div>
+        </div>
+        <div class="estrategia-count"><span class="count-pill">1 estrategia</span><span class="chevron">⌄</span></div>
+      </div>
+      <div class="estrategias-body"><div class="estrategias-grid">
+        <div class="estrategia-item pal-personas"><div class="estrategia-text">Implementación de modelo analítico que profundice la descripción y proyección de la rotación</div><div class="impact-row"><span class="impact-badge impact-ALTO">● ALTO</span><span class="date-range">May → Jun 2026</span></div></div>
+      </div></div>
+    </div>
+
+    <div class="objetivo-card pal-personas" onclick="toggleCard(this)">
+      <div class="objetivo-header">
+        <span class="objetivo-num">3.1.4</span>
+        <div class="objetivo-info">
+          <h3>Fortalecer la Marca Empleadora</h3>
+          <div class="resultado-clave">Atraer talento humano de calidad mediante una propuesta de valor diferenciadora</div>
+        </div>
+        <div class="estrategia-count"><span class="count-pill">1 estrategia</span><span class="chevron">⌄</span></div>
+      </div>
+      <div class="estrategias-body"><div class="estrategias-grid">
+        <div class="estrategia-item pal-personas"><div class="estrategia-text">Articulación del cumplimiento de la política de turnos dentro del seguimiento de productividad</div><div class="impact-row"><span class="impact-badge impact-MEDIO">● MEDIO</span><span class="date-range">Mar → May 2026</span></div></div>
+      </div></div>
+    </div>
+
+    <div class="objetivo-card pal-personas" onclick="toggleCard(this)">
+      <div class="objetivo-header">
+        <span class="objetivo-num">3.4.2</span>
+        <div class="objetivo-info">
+          <h3>Optimización de Procesos de Planeación y Estándares de Aprendizaje</h3>
+          <div class="resultado-clave">Transformar el aprendizaje organizacional y fortalecer la adherencia a estándares operativos</div>
+        </div>
+        <div class="estrategia-count"><span class="count-pill">1 estrategia</span><span class="chevron">⌄</span></div>
+      </div>
+      <div class="estrategias-body"><div class="estrategias-grid">
+        <div class="estrategia-item pal-personas"><div class="estrategia-text">Optimización de las líneas de tiempo actuales por cargo y por base</div><div class="impact-row"><span class="impact-badge impact-MEDIO">● MEDIO</span><span class="date-range">Jun → Sep 2026</span></div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- INNOVACIÓN -->
+  <div class="palanca-section pal-innov" data-palanca="innov">
+    <div class="palanca-header">
+      <div class="palanca-icon">⚡</div>
+      <div class="palanca-title-group"><h2>4. Innovación</h2><p>Transformación tecnológica, BI, automatización e inteligencia artificial</p></div>
+    </div>
+
+    <div class="objetivo-card pal-innov" onclick="toggleCard(this)">
+      <div class="objetivo-header">
+        <span class="objetivo-num">4.1.3</span>
+        <div class="objetivo-info">
+          <h3>Acelerar el Análisis de Datos mediante BI</h3>
+          <div class="resultado-clave">Acelerar la innovación y transformación tecnológica para optimizar procesos</div>
+        </div>
+        <div class="estrategia-count"><span class="count-pill">2 estrategias</span><span class="chevron">⌄</span></div>
+      </div>
+      <div class="estrategias-body"><div class="estrategias-grid">
+        <div class="estrategia-item pal-innov"><div class="estrategia-text">Consolidación del Tablero de Productividad</div><div class="impact-row"><span class="impact-badge impact-ALTO">● ALTO</span><span class="date-range">Ene → May 2026</span></div></div>
+        <div class="estrategia-item pal-innov"><div class="estrategia-text">Desarrollo y mejoramiento de tableros de operaciones</div><div class="impact-row"><span class="impact-badge impact-ALTO">● ALTO</span><span class="date-range">Feb → Dic 2026</span></div></div>
+      </div></div>
+    </div>
+
+    <div class="objetivo-card pal-innov" onclick="toggleCard(this)">
+      <div class="objetivo-header">
+        <span class="objetivo-num">4.2.1</span>
+        <div class="objetivo-info">
+          <h3>Automatización Inteligente — RPA + Bots</h3>
+          <div class="resultado-clave">Reducir carga administrativa y liberar tiempo del equipo en tareas de alto valor</div>
+        </div>
+        <div class="estrategia-count"><span class="count-pill">1 estrategia</span><span class="chevron">⌄</span></div>
+      </div>
+      <div class="estrategias-body"><div class="estrategias-grid">
+        <div class="estrategia-item pal-innov"><div class="estrategia-text">Automatización de la reportería de control de cada indicador (desviaciones)</div><div class="impact-row"><span class="impact-badge impact-MEDIO">● MEDIO</span><span class="date-range">Feb → Dic 2026</span></div></div>
+      </div></div>
+    </div>
+
+    <div class="objetivo-card pal-innov" onclick="toggleCard(this)">
+      <div class="objetivo-header">
+        <span class="objetivo-num">4.2.2</span>
+        <div class="objetivo-info">
+          <h3>Transformación Digital mediante IA</h3>
+          <div class="resultado-clave">Adoptar soluciones tecnológicas que mejoren eficiencia y calidad del servicio</div>
+        </div>
+        <div class="estrategia-count"><span class="count-pill">1 estrategia</span><span class="chevron">⌄</span></div>
+      </div>
+      <div class="estrategias-body"><div class="estrategias-grid">
+        <div class="estrategia-item pal-innov"><div class="estrategia-text">Implementación de modelos predictivos con IA (Rotación/Ausentismo · ENGRANA +1 año móvil)</div><div class="impact-row"><span class="impact-badge impact-ALTO">● ALTO</span><span class="date-range">May → Jul 2026</span></div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline-section">
+    <h2 class="section-title">Cronograma de Estrategias 2026</h2>
+    <div class="tl-controls">
+      <button class="tl-btn active" onclick="expandAll()">Expandir todo</button>
+      <button class="tl-btn" onclick="collapseAll()">Colapsar todo</button>
+      <button class="tl-btn" onclick="collapseToObj()">Solo objetivos</button>
+      <button class="tl-btn" onclick="collapseToPal()">Solo palancas</button>
+    </div>
+    <div class="timeline-wrap">
+      <table class="tl-table" id="tl-table">
+        <thead>
+          <tr>
+            <th style="min-width:260px">Palanca / Objetivo / Estrategia</th>
+            <th style="min-width:72px">Impacto</th>
+            <th class="month-th">Ene</th>
+            <th class="month-th">Feb</th>
+            <th class="month-th cur">Mar</th>
+            <th class="month-th">Abr</th>
+            <th class="month-th">May</th>
+            <th class="month-th">Jun</th>
+            <th class="month-th">Jul</th>
+            <th class="month-th">Ago</th>
+            <th class="month-th">Sep</th>
+            <th class="month-th">Oct</th>
+            <th class="month-th">Nov</th>
+            <th class="month-th">Dic</th>
+          </tr>
+        </thead>
+        <tbody id="tl-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-text">Área de Optimización de Recursos · Talma · 2026</div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#2E6DB4"></div>Empresa</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3DB87A"></div>Personas</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#F0A500"></div>Innovación</div>
+    <div class="legend-item"><span style="font-size:10px;background:#FDE8E8;color:#E53E3E;padding:2px 7px;border-radius:10px;font-weight:700;">ALTO</span></div>
+    <div class="legend-item"><span style="font-size:10px;background:#FEEBC8;color:#DD6B20;padding:2px 7px;border-radius:10px;font-weight:700;">MEDIO</span></div>
+    <div class="legend-item"><span style="font-size:10px;background:#E6FFFA;color:#319795;padding:2px 7px;border-radius:10px;font-weight:700;">BASE</span></div>
+  </div>
+</div>
+
+<script>
+// ── Cards toggle ──────────────────────────────────────────────────────────────
+function toggleCard(card){card.classList.toggle('open');}
+function filterPalanca(p,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.palanca-section').forEach(s=>{
+    s.style.display=(p==='all'||s.dataset.palanca===p)?'':'none';
+  });
+}
+
+// ── Timeline data ─────────────────────────────────────────────────────────────
+const PALANCAS = [
+  { id:'empresa', label:'2. EMPRESA', color:'e',
+    objetivos:[
+      { id:'2.1.1', label:'2.1.1 · Productividad Operaciones — Rampa, PAX y PRM',
+        estrategias:[
+          {t:'Estandarización del indicador de productividad',s:2,e:4,imp:'ALTO'},
+          {t:'Refinamiento de metas por UEN, Base/Zona y Mes',s:0,e:2,imp:'ALTO'},
+          {t:'Articulación metodológica con planeación',s:1,e:3,imp:'ALTO'},
+          {t:'Diagnóstico y refinamiento de requeridos fijos',s:1,e:3,imp:'MEDIO'},
+          {t:'Identificación de sinergias y cambios de modelos',s:1,e:11,imp:'ALTO'},
+        ]},
+      { id:'2.1.2', label:'2.1.2 · Control Efectivo del Tiempo',
+        estrategias:[
+          {t:'Indicadores control de tiempo (productivo/admon)',s:2,e:4,imp:'ALTO'},
+          {t:'Reducción de tiempos muertos administrativos',s:3,e:7,imp:'MEDIO'},
+          {t:'Balanceo de cargas operativas entre procesos',s:3,e:6,imp:'MEDIO'},
+        ]},
+      { id:'2.1.3', label:'2.1.3 · ENGRANA — Ingreso a la Operación',
+        estrategias:[
+          {t:'Construcción metodológica ENGRANA ET',s:2,e:3,imp:'ALTO'},
+          {t:'Automatización proyección y LT vs. metas',s:4,e:6,imp:'ALTO'},
+          {t:'Oportunidad y veracidad tablero ENGRANA HC',s:0,e:3,imp:'MEDIO'},
+        ]},
+      { id:'2.1.4', label:'2.1.4 · Control de Horas Extras',
+        estrategias:[
+          {t:'Analítica HE vs. Programación vs. Operación',s:4,e:6,imp:'MEDIO'},
+        ]},
+      { id:'2.2.1', label:'2.2.1 · Control Presupuesto Costos y Capex',
+        estrategias:[
+          {t:'Anexos detallados costo de planilla',s:3,e:5,imp:'MEDIO'},
+          {t:'Gestión pasivo vacaciones en productividad',s:3,e:4,imp:'BASE'},
+          {t:'Control de rentabilidad de nuevos servicios',s:0,e:11,imp:'ALTO'},
+        ]},
+    ]},
+  { id:'personas', label:'3. PERSONAS', color:'p',
+    objetivos:[
+      { id:'3.1.1', label:'3.1.1 · Fidelización del Talento Humano',
+        estrategias:[
+          {t:'Modelo analítico de proyección de rotación',s:4,e:5,imp:'ALTO'},
+        ]},
+      { id:'3.1.4', label:'3.1.4 · Marca Empleadora',
+        estrategias:[
+          {t:'Política de turnos en seguimiento productividad',s:2,e:4,imp:'MEDIO'},
+        ]},
+      { id:'3.4.2', label:'3.4.2 · Planeación y Estándares de Aprendizaje',
+        estrategias:[
+          {t:'Optimización de líneas de tiempo por cargo y base',s:5,e:8,imp:'MEDIO'},
+        ]},
+    ]},
+  { id:'innov', label:'4. INNOVACIÓN', color:'i',
+    objetivos:[
+      { id:'4.1.3', label:'4.1.3 · BI y Análisis de Datos',
+        estrategias:[
+          {t:'Consolidación del Tablero de Productividad',s:0,e:4,imp:'ALTO'},
+          {t:'Desarrollo y mejoramiento tableros de operaciones',s:1,e:11,imp:'ALTO'},
+        ]},
+      { id:'4.2.1', label:'4.2.1 · Automatización RPA + Bots',
+        estrategias:[
+          {t:'Automatización reportería control de indicadores',s:1,e:11,imp:'MEDIO'},
+        ]},
+      { id:'4.2.2', label:'4.2.2 · Transformación Digital con IA',
+        estrategias:[
+          {t:'Modelos predictivos IA — Rotación y ENGRANA+1',s:4,e:6,imp:'ALTO'},
+        ]},
+    ]},
+];
+
+const IMP_COLORS = {ALTO:'#FDE8E8',MEDIO:'#FEEBC8',BASE:'#E6FFFA'};
+const IMP_TEXT   = {ALTO:'#E53E3E',MEDIO:'#DD6B20',BASE:'#319795'};
+const BAR_CLASS  = {e:'bar-active-e',p:'bar-active-p',i:'bar-active-i'};
+
+function buildTimeline(){
+  const tbody = document.getElementById('tl-body');
+  tbody.innerHTML = '';
+
+  PALANCAS.forEach(pal => {
+    // Palanca row
+    const trP = document.createElement('tr');
+    trP.className = 'row-palanca';
+    trP.dataset.palId = pal.id;
+    trP.innerHTML = `<td colspan="14"><div class="pl-label"><span class="toggle-icon">▼</span> ${pal.label}</div></td>`;
+    trP.onclick = () => togglePalanca(pal.id);
+    tbody.appendChild(trP);
+
+    pal.objetivos.forEach(obj => {
+      // Objetivo row
+      const trO = document.createElement('tr');
+      trO.className = 'row-objetivo';
+      trO.dataset.palId = pal.id;
+      trO.dataset.objId = obj.id;
+      trO.innerHTML = `<td colspan="14"><div class="obj-label"><span class="toggle-icon">▼</span> ${obj.label}</div></td>`;
+      trO.onclick = (ev) => { ev.stopPropagation(); toggleObj(pal.id, obj.id); };
+      tbody.appendChild(trO);
+
+      obj.estrategias.forEach((est, idx) => {
+        const trE = document.createElement('tr');
+        trE.className = 'row-estrategia';
+        trE.dataset.palId = pal.id;
+        trE.dataset.objId = obj.id;
+
+        // Name cell
+        const tdName = document.createElement('td');
+        tdName.className = 'tl-name';
+        tdName.textContent = est.t;
+        trE.appendChild(tdName);
+
+        // Impact cell
+        const tdImp = document.createElement('td');
+        tdImp.style.cssText = `text-align:center;padding:4px 6px;`;
+        tdImp.innerHTML = `<span style="font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:10px;background:${IMP_COLORS[est.imp]};color:${IMP_TEXT[est.imp]};white-space:nowrap;">${est.imp}</span>`;
+        trE.appendChild(tdImp);
+
+        // Month bar cells
+        for(let m=0;m<12;m++){
+          const tdM = document.createElement('td');
+          tdM.className = 'bar-cell';
+          if(m >= est.s && m <= est.e){
+            let cls = BAR_CLASS[pal.color];
+            if(est.s===est.e) cls += ' bar-solo';
+            else if(m===est.s) cls += ' bar-start';
+            else if(m===est.e) cls += ' bar-end';
+            tdM.innerHTML = `<div class="bar-seg ${cls}"></div>`;
+          }
+          trE.appendChild(tdM);
+        }
+
+        tbody.appendChild(trE);
+      });
+    });
+  });
+}
+
+// ── Toggle functions ──────────────────────────────────────────────────────────
+function togglePalanca(palId){
+  const palRow = document.querySelector(`.row-palanca[data-pal-id="${palId}"]`);
+  const isCollapsed = palRow.classList.toggle('collapsed');
+  const rows = document.querySelectorAll(`.row-objetivo[data-pal-id="${palId}"], .row-estrategia[data-pal-id="${palId}"]`);
+  rows.forEach(r => r.style.display = isCollapsed ? 'none' : '');
+}
+
+function toggleObj(palId, objId){
+  const objRow = document.querySelector(`.row-objetivo[data-obj-id="${objId}"]`);
+  const isCollapsed = objRow.classList.toggle('collapsed');
+  const rows = document.querySelectorAll(`.row-estrategia[data-obj-id="${objId}"]`);
+  rows.forEach(r => r.style.display = isCollapsed ? 'none' : '');
+}
+
+function expandAll(){
+  document.querySelectorAll('.row-palanca,.row-objetivo').forEach(r=>r.classList.remove('collapsed'));
+  document.querySelectorAll('.row-objetivo,.row-estrategia').forEach(r=>r.style.display='');
+}
+function collapseAll(){
+  document.querySelectorAll('.row-palanca').forEach(r=>r.classList.add('collapsed'));
+  document.querySelectorAll('.row-objetivo,.row-estrategia').forEach(r=>r.style.display='none');
+}
+function collapseToObj(){
+  expandAll();
+  document.querySelectorAll('.row-objetivo').forEach(r=>r.classList.add('collapsed'));
+  document.querySelectorAll('.row-estrategia').forEach(r=>r.style.display='none');
+}
+function collapseToPal(){collapseAll();}
+
+buildTimeline();
+</script>
+</body>
+</html>
